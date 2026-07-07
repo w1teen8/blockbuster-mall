@@ -1,0 +1,48 @@
+import type { MallTheme } from "@/types";
+
+export const blockbusterTheme: MallTheme = {
+  id: "blockbuster",
+  mode: "dark",
+  colors: {
+    background: "#0B0E14",
+    backgroundAlt: "#11151D",
+    foreground: "#F5F3EC",
+    card: "#151A24",
+    cardForeground: "#F5F3EC",
+    primary: "#F2B807",
+    primaryForeground: "#1A1305",
+    secondary: "#1E2530",
+    secondaryForeground: "#F5F3EC",
+    muted: "#1A2029",
+    mutedForeground: "#93A0B4",
+    accent: "#E31E3D",
+    accentForeground: "#FFFFFF",
+    border: "#232B38",
+    ring: "#F2B807",
+    success: "#33C481",
+    warning: "#F2B807",
+    destructive: "#E31E3D",
+    destructiveForeground: "#FFFFFF",
+    heroFrom: "#1B0F07",
+    heroVia: "#3A1A0B",
+    heroTo: "#0B0E14",
+    chipBg: "rgba(242,184,7,0.14)",
+  },
+  radius: {
+    card: "28px",
+    chip: "999px",
+    button: "999px",
+    sheet: "32px",
+  },
+  fonts: {
+    display: "var(--font-oswald)",
+    body: "var(--font-manrope)",
+    displayTracking: "0.02em",
+    displayTransform: "uppercase",
+  },
+  iconStyle: "circle-filled",
+  bannerStyle: "spotlight",
+  cardStyle: "ticket",
+  pattern: "filmstrip",
+};
+

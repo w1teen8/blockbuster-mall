@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius-button) * 0.5);
+  --radius-md: var(--radius-button);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-sheet);
+  --radius-2xl: var(--radius-sheet);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Default brand: Blockbuster Mall — cinematic navy / marquee gold */
+  --background: #0b0e14;
+  --background-alt: #11151d;
+  --foreground: #f5f3ec;
+  --card: #151a24;
+  --card-foreground: #f5f3ec;
+  --primary: #f2b807;
+  --primary-foreground: #1a1305;
+  --secondary: #1e2530;
+  --secondary-foreground: #f5f3ec;
+  --muted: #1a2029;
+  --muted-foreground: #93a0b4;
+  --accent: #e31e3d;
+  --accent-foreground: #ffffff;
+  --border: #232b38;
+  --ring: #f2b807;
+  --success: #33c481;
+  --warning: #f2b807;
+  --destructive: #e31e3d;
+  --destructive-foreground: #ffffff;
+
+  --hero-from: #1b0f07;
+  --hero-via: #3a1a0b;
+  --hero-to: #0b0e14;
+  --chip-bg: rgba(242, 184, 7, 0.14);
+
+  --radius: 20px;
+  --radius-card: 28px;
+  --radius-chip: 999px;
+  --radius-button: 999px;
+  --radius-sheet: 32px;
+
+  --display-tracking: 0.03em;
+  --display-transform: uppercase;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-transform);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+/* subtle scrollbar for the mobile shell */
+.mall-scroll::-webkit-scrollbar {
+  width: 0px;
+}
+
+@keyframes mall-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.mall-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    color-mix(in srgb, var(--muted) 60%, var(--foreground) 8%) 37%,
+    var(--muted) 63%
+  );
+  background-size: 400% 100%;
+  animation: mall-shimmer 1.4s ease infinite;
+}
