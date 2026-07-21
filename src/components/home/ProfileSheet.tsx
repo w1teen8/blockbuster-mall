@@ -14,6 +14,7 @@ import { useMall } from "@/hooks/useMall";
 import { useFavoritesStore } from "@/store/useFavoritesStore";
 import { useParkingStore } from "@/store/useParkingStore";
 import { useAuthStore, useCurrentUser } from "@/store/useAuthStore";
+import { toE164 } from "@/lib/phone";
 import Link from "next/link";
 
 interface ProfileSheetProps {
@@ -46,7 +47,7 @@ export function ProfileSheet({ open, onOpenChange }: ProfileSheetProps) {
             </AvatarFallback>
           </Avatar>
           <DrawerTitle style={{ color: "var(--foreground)" }}>{user?.name ?? "Гість"}</DrawerTitle>
-          <DrawerDescription>{user?.phoneDisplay ?? `Учасник програми лояльності ${info.shortName}`}</DrawerDescription>
+          <DrawerDescription>{user ? toE164(user.phone) : `Учасник програми лояльності ${info.shortName}`}</DrawerDescription>
         </DrawerHeader>
 
         <div className="grid grid-cols-2 gap-2.5 px-4 pb-2">

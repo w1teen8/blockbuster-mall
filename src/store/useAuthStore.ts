@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { isValidPhone, toE164 } from "@/lib/phone";
+import { isValidPhone } from "@/lib/phone";
 
 export interface AuthUser {
   name: string;
@@ -51,8 +51,5 @@ export const useAuthStore = create<AuthState>()(
 );
 
 export function useCurrentUser() {
-  return useAuthStore((s) => {
-    const user = s.users.find((u) => u.phone === s.currentUserPhone) ?? null;
-    return user ? { ...user, phoneDisplay: toE164(user.phone) } : null;
-  });
+  return useAuthStore((s) => s.users.find((u) => u.phone === s.currentUserPhone) ?? null);
 }

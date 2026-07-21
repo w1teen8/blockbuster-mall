@@ -11,10 +11,12 @@ import { StoreCard } from "@/components/stores/StoreCard";
 import { EmptyState } from "@/components/ui-mall/EmptyState";
 import { isOpenNow } from "@/lib/time";
 
+const EMPTY_FAVORITES: string[] = [];
+
 export function StoresScreen() {
   const params = useSearchParams();
   const { mallId, stores, categories, floors } = useMall();
-  const favoriteIds = useFavoritesStore((s) => s.favoritesByMall[mallId] ?? []);
+  const favoriteIds = useFavoritesStore((s) => s.favoritesByMall[mallId] ?? EMPTY_FAVORITES);
 
   const [query, setQuery] = useState("");
   const [categoryId, setCategoryId] = useState<string | null>(params.get("category"));
