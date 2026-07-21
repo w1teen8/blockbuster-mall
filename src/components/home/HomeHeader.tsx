@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Eye } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useMall } from "@/hooks/useMall";
 import { ProfileSheet } from "@/components/home/ProfileSheet";
@@ -12,8 +13,9 @@ export function HomeHeader() {
   return (
     <header className="flex items-center justify-between px-5 pt-4">
       <div className="leading-none">
-        <p className="font-display text-2xl" style={{ color: "var(--foreground)" }}>
+        <p className="font-display flex items-center gap-1.5 text-2xl" style={{ color: "var(--foreground)" }}>
           {info.shortName}
+          <Eye size={17} style={{ color: "var(--primary)" }} strokeWidth={2.5} />
         </p>
         <p className="mt-1 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
           {info.tagline}

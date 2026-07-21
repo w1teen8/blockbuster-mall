@@ -77,16 +77,16 @@ export function BannerCarousel({ slides }: BannerCarouselProps) {
               )}
             </div>
             <div>
-              <h3 className="max-w-[80%] text-lg font-bold leading-snug" style={{ color: "#fff" }}>
+              <h3 className="max-w-[80%] text-lg font-bold leading-snug" style={{ color: "#141414" }}>
                 {slide.title}
               </h3>
-              <p className="mt-1 max-w-[85%] text-[13px] leading-snug text-white/70">
+              <p className="mt-1 max-w-[85%] text-[13px] leading-snug" style={{ color: "rgba(20,20,20,0.72)" }}>
                 {slide.description}
               </p>
               <Link
                 href="/promotions"
-                className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold"
-                style={{ color: "var(--primary)" }}
+                className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold"
+                style={{ color: "#141414" }}
               >
                 Детальніше <ArrowRight size={14} />
               </Link>
@@ -103,7 +103,7 @@ export function BannerCarousel({ slides }: BannerCarouselProps) {
               className="h-1.5 rounded-full transition-all"
               style={{
                 width: i === index ? 18 : 6,
-                background: i === index ? "var(--primary)" : "rgba(255,255,255,0.35)",
+                background: i === index ? "#141414" : "rgba(20,20,20,0.25)",
               }}
             />
           ))}

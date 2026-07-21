@@ -105,7 +105,7 @@ export function ParkingScreen() {
                 </p>
               </div>
               {billing.isFree ? (
-                <span className="rounded-[var(--radius-chip)] px-3 py-1 text-xs font-bold" style={{ background: "var(--success)", color: "#fff" }}>
+                <span className="rounded-[var(--radius-chip)] px-3 py-1 text-xs font-bold" style={{ background: "var(--success)", color: "var(--primary-foreground)" }}>
                   Безкоштовно ще {billing.freeMinutesLeft} хв
                 </span>
               ) : billing.amountDue > 0 ? (
@@ -113,7 +113,7 @@ export function ParkingScreen() {
                   До сплати {billing.amountDue} ₴
                 </span>
               ) : (
-                <span className="flex items-center gap-1 rounded-[var(--radius-chip)] px-3 py-1 text-xs font-bold" style={{ background: "var(--success)", color: "#fff" }}>
+                <span className="flex items-center gap-1 rounded-[var(--radius-chip)] px-3 py-1 text-xs font-bold" style={{ background: "var(--success)", color: "var(--primary-foreground)" }}>
                   <CheckCircle2 size={13} /> Оплачено
                 </span>
               )}

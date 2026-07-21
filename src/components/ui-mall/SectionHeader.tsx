@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Eye } from "lucide-react";
 
 interface SectionHeaderProps {
   title: string;
@@ -12,7 +12,8 @@ export function SectionHeader({ title, subtitle, href, actionLabel = "Усі" }:
   return (
     <div className="flex items-end justify-between px-5">
       <div>
-        <h2 className="font-display text-xl leading-none" style={{ color: "var(--foreground)" }}>
+        <h2 className="font-display flex items-center gap-2 text-xl leading-none" style={{ color: "var(--foreground)" }}>
+          <Eye size={16} style={{ color: "var(--primary)" }} strokeWidth={2.5} />
           {title}
         </h2>
         {subtitle && (

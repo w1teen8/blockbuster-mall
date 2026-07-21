@@ -39,41 +39,41 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Default brand: Blockbuster Mall — cinematic navy / marquee gold */
-  --background: #0b0e14;
-  --background-alt: #11151d;
-  --foreground: #f5f3ec;
-  --card: #151a24;
-  --card-foreground: #f5f3ec;
-  --primary: #f2b807;
-  --primary-foreground: #1a1305;
-  --secondary: #1e2530;
-  --secondary-foreground: #f5f3ec;
-  --muted: #1a2029;
-  --muted-foreground: #93a0b4;
-  --accent: #e31e3d;
-  --accent-foreground: #ffffff;
-  --border: #232b38;
-  --ring: #f2b807;
-  --success: #33c481;
-  --warning: #f2b807;
-  --destructive: #e31e3d;
+  /* Default brand: Blockbuster Mall — pink / yellow / teal pop identity */
+  --background: #faf8f4;
+  --background-alt: #ffffff;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --primary: #ff5fa2;
+  --primary-foreground: #141414;
+  --secondary: #fdeaf1;
+  --secondary-foreground: #141414;
+  --muted: #f1efea;
+  --muted-foreground: #6b6863;
+  --accent: #18c4c4;
+  --accent-foreground: #141414;
+  --border: #ede7de;
+  --ring: #ff5fa2;
+  --success: #18c4c4;
+  --warning: #ffd400;
+  --destructive: #ef3b4e;
   --destructive-foreground: #ffffff;
 
-  --hero-from: #1b0f07;
-  --hero-via: #3a1a0b;
-  --hero-to: #0b0e14;
-  --chip-bg: rgba(242, 184, 7, 0.14);
+  --hero-from: #ff5fa2;
+  --hero-via: #ffd400;
+  --hero-to: #18c4c4;
+  --chip-bg: #141414;
 
   --radius: 20px;
-  --radius-card: 28px;
+  --radius-card: 24px;
   --radius-chip: 999px;
   --radius-button: 999px;
-  --radius-sheet: 32px;
+  --radius-sheet: 28px;
 
-  --display-tracking: 0.03em;
+  --display-tracking: 0.01em;
   --display-transform: uppercase;
 }
 
@@ -113,6 +113,19 @@ body {
   100% {
     background-position: 200% 0;
   }
+}
+
+@keyframes mall-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mall-marquee-track {
+  animation: mall-marquee 14s linear infinite;
 }
 
 .mall-skeleton {

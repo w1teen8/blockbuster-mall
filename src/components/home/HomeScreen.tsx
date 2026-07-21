@@ -5,6 +5,7 @@ import { useMall } from "@/hooks/useMall";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeSearchBar } from "@/components/home/HomeSearchBar";
 import { BannerCarousel } from "@/components/home/BannerCarousel";
+import { MarqueeBanner } from "@/components/home/MarqueeBanner";
 import { QuickCategories } from "@/components/home/QuickCategories";
 import { InfoGrid } from "@/components/home/InfoGrid";
 import { EventsList } from "@/components/home/EventsList";
@@ -17,7 +18,13 @@ const fadeUp = {
 };
 
 export function HomeScreen() {
-  const { mallId, categories, quickCategoryIds, promotions, news, floors } = useMall();
+  const { mallId, info, categories, quickCategoryIds, promotions, news, floors } = useMall();
+  const marqueeItems = [
+    `БІЛЬШЕ ${info.totalStores} БРЕНДІВ`,
+    `${floors.length} РІВНІ ТРЦ`,
+    "РОЗВАГИ ДЛЯ ВСІЄЇ РОДИНИ",
+    "АКЦІЇ ЩОТИЖНЯ",
+  ];
   const quickCategories = quickCategoryIds
     .map((id) => categories.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -38,6 +45,9 @@ export function HomeScreen() {
       </motion.div>
       <motion.div variants={fadeUp}>
         <BannerCarousel slides={promotions.slice(0, 4)} />
+      </motion.div>
+      <motion.div variants={fadeUp}>
+        <MarqueeBanner items={marqueeItems} />
       </motion.div>
       <motion.div variants={fadeUp}>
         <QuickCategories categories={quickCategories} />

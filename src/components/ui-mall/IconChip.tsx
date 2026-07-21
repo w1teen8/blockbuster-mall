@@ -20,8 +20,7 @@ export function IconChip({ icon: Icon, size = "md", tone = "primary", className 
   const isCircle = theme.iconStyle === "circle-filled";
   const dims = SIZE_MAP[size];
 
-  const background =
-    tone === "primary" ? "var(--chip-bg)" : tone === "accent" ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--muted)";
+  const background = tone === "muted" ? "var(--muted)" : "var(--chip-bg)";
   const color = tone === "primary" ? "var(--primary)" : tone === "accent" ? "var(--accent)" : "var(--muted-foreground)";
 
   return (
